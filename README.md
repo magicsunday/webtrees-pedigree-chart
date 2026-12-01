@@ -71,7 +71,7 @@ Typically, to install with [composer](https://getcomposer.org/), just run the fo
 from the root of your Webtrees installation.
 
 ```shell
-composer require magicsunday/webtrees-pedigree-chart --update-no-dev
+composer require magicsunday/webtrees-pedigree-chart --with-dependencies --update-no-dev
 ```
 
 The module will automatically install into the ``modules_v4`` directory of your webtrees installation.
@@ -87,7 +87,7 @@ Then follow the steps described in [configuration](#configuration) and [usage](#
 If you are using the development version of Webtrees (main branch), you may also need to install the development
 version of the module. For this, please use the following command:
 ```shell
-composer require magicsunday/webtrees-pedigree-chart:dev-main --update-no-dev
+composer require magicsunday/webtrees-pedigree-chart:dev-main --with-dependencies --update-no-dev
 ```
 
 
@@ -130,7 +130,7 @@ $loader->addPsr4(
 > Both ways are overwritten by every module update, so you must redo them after
 > each upgrade. For a maintenance-free install **without** Composer, use the
 > [asset zip](#manual-installation) (it bundles all dependencies). Inside a
-> **Composer-managed** webtrees, prefer `composer require magicsunday/webtrees-pedigree-chart:dev-main`
+> **Composer-managed** webtrees, prefer `composer require magicsunday/webtrees-pedigree-chart:dev-main --with-dependencies`
 > — see [Using Composer](#using-composer).
 
 
