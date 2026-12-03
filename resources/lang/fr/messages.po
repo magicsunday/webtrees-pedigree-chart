@@ -33,11 +33,11 @@ msgstr "Abréger d'abord les noms de famille"
 
 #: src/Facade/DataFacade.php:258
 msgid "Add a father"
-msgstr ""
+msgstr "Ajouter un père"
 
 #: src/Facade/DataFacade.php:259
 msgid "Add a mother"
-msgstr ""
+msgstr "Ajouter une mère"
 
 #: src/Configuration.php:515
 msgid "Automatic (based on tree's surname tradition)"
@@ -54,7 +54,7 @@ msgstr "Naissance: %s"
 
 #: resources/views/modules/pedigree-chart/page.phtml:112
 msgid "Center chart on this person"
-msgstr ""
+msgstr "Centrer le graphique sur cette personne"
 
 #: resources/views/modules/components/buttonbar/help-button.phtml:25
 msgid "Click and drag"
@@ -66,11 +66,11 @@ msgstr "Cliquer sur une personne"
 
 #: resources/views/modules/components/buttonbar/help-button.phtml:22
 msgid "Click or Enter on a person"
-msgstr ""
+msgstr "Cliquez sur une personne ou appuyez sur la touche Entrée"
 
 #: resources/views/modules/pedigree-chart/form/colors.phtml:24
 msgid "Colors"
-msgstr ""
+msgstr "Couleurs"
 
 #: resources/views/modules/pedigree-chart/form/colors.phtml:35
 msgid ""
@@ -82,7 +82,7 @@ msgstr ""
 
 #: resources/views/modules/pedigree-chart/config.phtml:27
 msgid "Control panel"
-msgstr ""
+msgstr "Panneau de contrôle"
 
 #: resources/views/modules/pedigree-chart/config.phtml:99
 msgid ""
@@ -106,11 +106,11 @@ msgstr "Décédé"
 
 #: resources/views/modules/pedigree-chart/form/details.phtml:24
 msgid "Details"
-msgstr ""
+msgstr "Détails"
 
 #: resources/views/modules/components/buttonbar/help-button.phtml:23
 msgid "Details panel"
-msgstr ""
+msgstr "Panneau « Détails »"
 
 #: src/Facade/DataFacade.php:329
 #, php-format
@@ -123,6 +123,9 @@ msgid ""
 "enlarges the individuals' respective boxes to create the necessary space for "
 "the display."
 msgstr ""
+"Affiche le nom alternatif d'une personne, le cas échéant. Cela agrandit "
+"simultanément les cases respectives des personnes afin de créer l'espace "
+"nécessaire à l'affichage."
 
 #: resources/views/modules/components/buttonbar.phtml:30
 msgid "Export as PNG"
@@ -135,11 +138,11 @@ msgstr "Exporter en SVG"
 #: resources/views/modules/pedigree-chart/config.phtml:52
 msgctxt "webtrees-pedigree-chart"
 msgid "General"
-msgstr ""
+msgstr "Général"
 
 #: resources/views/modules/pedigree-chart/form/generations.phtml:22
 msgid "Generations"
-msgstr ""
+msgstr "Générations"
 
 #: resources/views/modules/pedigree-chart/page.phtml:79
 msgid "Hide more options"
@@ -155,7 +158,7 @@ msgstr "Masquer le bouton d’export SVG"
 
 #: resources/views/modules/pedigree-chart/page.phtml:41
 msgid "Individual"
-msgstr ""
+msgstr "Individu"
 
 #: resources/views/modules/pedigree-chart/form/details.phtml:47
 msgid ""
@@ -178,7 +181,7 @@ msgstr ""
 
 #: resources/views/modules/components/buttonbar/help-button.phtml:21
 msgid "Move between the persons"
-msgstr ""
+msgstr "Passer d’une personne à l’autre"
 
 #: resources/views/modules/components/buttonbar/help-button.phtml:25
 msgid "Move the chart"
@@ -194,7 +197,7 @@ msgstr "Abréviation du nom lorsque l'espace est limité"
 
 #: resources/views/modules/pedigree-chart/page.phtml:110
 msgid "No details are available for this person."
-msgstr ""
+msgstr "Aucun détail n’est disponible concernant cette personne."
 
 #: resources/views/modules/pedigree-chart/form/behavior.phtml:29
 msgid "Open individual in new browser window/tab"
@@ -202,17 +205,20 @@ msgstr "Ouvrir la personne dans une nouvelle fenêtre/onglet du navigateur"
 
 #: resources/views/modules/pedigree-chart/page.phtml:111
 msgid "Open individual page"
-msgstr ""
+msgstr "Ouvrir la page de l'individu(e)"
 
 #: resources/views/modules/pedigree-chart/form/behavior.phtml:35
 msgid ""
 "Open the current individual's detail page in a new browser window/tab when "
 "it's left-clicked, otherwise the current window/tab is used."
 msgstr ""
+"Ouvrez la page de détails de la personne concernée dans une nouvelle fenêtre "
+"ou un nouvel onglet du navigateur lors d’un clic gauche ; dans le cas "
+"contraire, la fenêtre ou l’onglet actuel(le) est utilisé(e)."
 
 #: resources/views/modules/components/buttonbar/help-button.phtml:23
 msgid "Open the individual page or center the chart on the person"
-msgstr ""
+msgstr "Ouvrez la page individuelle ou centrez le graphique sur la personne."
 
 #: resources/views/modules/pedigree-chart/form/orientation.phtml:23
 msgctxt "webtrees-pedigree-chart"
@@ -239,6 +245,7 @@ msgstr "Re centrer"
 #: resources/views/modules/pedigree-chart/page.phtml:109
 msgid "Select a person in the chart to see the details here."
 msgstr ""
+"Sélectionnez une personne dans le graphique pour en voir les détails ici."
 
 #: resources/views/modules/pedigree-chart/form/details.phtml:60
 msgid ""
@@ -247,6 +254,12 @@ msgid ""
 "panel that slides in over the chart. A click then selects a person instead "
 "of opening the chart for them, and the panel offers both actions."
 msgstr ""
+"La sélection d’une personne permet d’afficher ses dates et lieux de "
+"naissance et de décès, ainsi que d’autres informations (définies dans la "
+"section « Autres faits à afficher dans les graphiques ») au sein d’un "
+"panneau qui s’ouvre en surimpression sur le graphique. Un clic permet alors "
+"de sélectionner une personne plutôt que d’ouvrir le graphique qui lui est "
+"consacré ; le panneau propose d’ailleurs ces deux options."
 
 #: resources/views/modules/pedigree-chart/config.phtml:76
 msgid "Show \"add parent\" placeholders for missing ancestors"
@@ -262,10 +275,12 @@ msgid ""
 "Show chart for that person, or open the page of a person of the first "
 "generation"
 msgstr ""
+"Afficher le graphique pour cette personne, ou ouvrir la page d'une personne "
+"de la première génération"
 
 #: resources/views/modules/pedigree-chart/form/details.phtml:54
 msgid "Show details panel"
-msgstr ""
+msgstr "Afficher le panneau des détails"
 
 #: resources/views/modules/pedigree-chart/form/colors.phtml:29
 msgid "Show family colors"
@@ -286,6 +301,7 @@ msgstr "Afficher les surnoms dans les noms affichés"
 #: resources/views/modules/components/buttonbar/help-button.phtml:22
 msgid "Show the details of the person in the panel"
 msgstr ""
+"Afficher les informations détaillées concernant la personne dans le volet"
 
 #: resources/views/modules/components/buttonbar/fullscreen-button.phtml:18
 msgid "Switch between full screen mode and normal view"
@@ -293,12 +309,12 @@ msgstr "Basculer entre le plein écran et la vue normale"
 
 #: resources/views/modules/components/buttonbar/help-button.phtml:21
 msgid "Tab key"
-msgstr ""
+msgstr "Touche «Tab»"
 
 #: src/Module/ConfigTrait.php:117
 #, php-format
 msgid "The preferences for the module “%s” have been updated."
-msgstr ""
+msgstr "Les préférences du module “%s” ont été mises à jour."
 
 #: src/Module.php:242
 msgid "Use Ctrl + scroll to zoom in the view"
@@ -323,37 +339,37 @@ msgstr "Zoom avant/arrière"
 
 #: resources/views/modules/pedigree-chart/config.phtml:114
 msgid "cancel"
-msgstr ""
+msgstr "annuler"
 
 #: resources/views/modules/pedigree-chart/page.phtml:108
 msgid "close"
-msgstr ""
+msgstr "fermer"
 
 #: src/Configuration.php:273
 msgctxt "webtrees-pedigree-chart"
 msgid "down"
-msgstr ""
+msgstr "vers le bas"
 
 #: src/Configuration.php:270
 msgctxt "webtrees-pedigree-chart"
 msgid "left"
-msgstr ""
+msgstr "à gauche"
 
 #: src/Configuration.php:271
 msgctxt "webtrees-pedigree-chart"
 msgid "right"
-msgstr ""
+msgstr "à droite"
 
 #: resources/views/modules/pedigree-chart/config.phtml:109
 msgid "save"
-msgstr ""
+msgstr "Sauvegarder"
 
 #: src/Configuration.php:272
 msgctxt "webtrees-pedigree-chart"
 msgid "up"
-msgstr ""
+msgstr "vers le haut"
 
 #: resources/views/modules/pedigree-chart/page.phtml:67
 msgctxt "webtrees-pedigree-chart"
 msgid "view"
-msgstr ""
+msgstr "afficher"
