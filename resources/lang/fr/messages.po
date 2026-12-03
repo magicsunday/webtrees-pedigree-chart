@@ -33,11 +33,11 @@ msgstr "Abréger d'abord les noms de famille"
 
 #: src/Facade/DataFacade.php:258
 msgid "Add a father"
-msgstr "Ajouter un père"
+msgstr ""
 
 #: src/Facade/DataFacade.php:259
 msgid "Add a mother"
-msgstr "Ajouter une mère"
+msgstr ""
 
 #: src/Configuration.php:515
 msgid "Automatic (based on tree's surname tradition)"
@@ -82,7 +82,7 @@ msgstr ""
 
 #: resources/views/modules/pedigree-chart/config.phtml:27
 msgid "Control panel"
-msgstr "Panneau de contrôle"
+msgstr ""
 
 #: resources/views/modules/pedigree-chart/config.phtml:99
 msgid ""
@@ -106,7 +106,7 @@ msgstr "Décédé"
 
 #: resources/views/modules/pedigree-chart/form/details.phtml:24
 msgid "Details"
-msgstr "Détails"
+msgstr ""
 
 #: resources/views/modules/components/buttonbar/help-button.phtml:23
 msgid "Details panel"
@@ -142,7 +142,7 @@ msgstr "Général"
 
 #: resources/views/modules/pedigree-chart/form/generations.phtml:22
 msgid "Generations"
-msgstr "Générations"
+msgstr ""
 
 #: resources/views/modules/pedigree-chart/page.phtml:79
 msgid "Hide more options"
@@ -158,7 +158,7 @@ msgstr "Masquer le bouton d’export SVG"
 
 #: resources/views/modules/pedigree-chart/page.phtml:41
 msgid "Individual"
-msgstr "Individu"
+msgstr ""
 
 #: resources/views/modules/pedigree-chart/form/details.phtml:47
 msgid ""
@@ -314,7 +314,7 @@ msgstr "Touche «Tab»"
 #: src/Module/ConfigTrait.php:117
 #, php-format
 msgid "The preferences for the module “%s” have been updated."
-msgstr "Les préférences du module “%s” ont été mises à jour."
+msgstr ""
 
 #: src/Module.php:242
 msgid "Use Ctrl + scroll to zoom in the view"
@@ -339,11 +339,11 @@ msgstr "Zoom avant/arrière"
 
 #: resources/views/modules/pedigree-chart/config.phtml:114
 msgid "cancel"
-msgstr "annuler"
+msgstr ""
 
 #: resources/views/modules/pedigree-chart/page.phtml:108
 msgid "close"
-msgstr "fermer"
+msgstr ""
 
 #: src/Configuration.php:273
 msgctxt "webtrees-pedigree-chart"
@@ -362,7 +362,7 @@ msgstr "à droite"
 
 #: resources/views/modules/pedigree-chart/config.phtml:109
 msgid "save"
-msgstr "Sauvegarder"
+msgstr ""
 
 #: src/Configuration.php:272
 msgctxt "webtrees-pedigree-chart"
