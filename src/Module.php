@@ -11,10 +11,9 @@ declare(strict_types=1);
 
 namespace MagicSunday\Webtrees\PedigreeChart;
 
-use Aura\Router\Exception\ImmutableProperty;
-use Aura\Router\Exception\RouteAlreadyExists;
-use Fig\Http\Message\RequestMethodInterface;
 use Fisharebest\Webtrees\Auth;
+use Fisharebest\Webtrees\Enums\HttpRequestMethod;
+use Fisharebest\Webtrees\Enums\TextDirection;
 use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Individual;
 use Fisharebest\Webtrees\Module\ModuleChartInterface;
@@ -35,6 +34,7 @@ use MagicSunday\Webtrees\PedigreeChart\Module\ConfigTrait;
 use Override;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use Psr\Http\Server\RequestHandlerInterface;
 
 /**
  * Pedigree chart module class.
@@ -43,13 +43,14 @@ use Psr\Http\Message\ServerRequestInterface;
  * @license https://opensource.org/licenses/GPL-3.0 GNU General Public License v3.0
  * @link    https://github.com/magicsunday/webtrees-pedigree-chart/
  */
-final class Module extends PedigreeChartModule implements ModuleAssetUrlInterface, ModuleCustomInterface, ModuleConfigInterface
+final class Module extends PedigreeChartModule implements RequestHandlerInterface, ModuleAssetUrlInterface, ModuleCustomInterface, ModuleConfigInterface
 {
     use ModuleCustomTrait;
     use ChartTrait;
     use ConfigTrait;
 
-    private const string ROUTE_DEFAULT = 'webtrees-pedigree-chart';
+    // webtrees 2.3 names a route after its controller class.
+    private const string ROUTE_DEFAULT = self::class;
 
     private const string ROUTE_DEFAULT_URL = '/tree/{tree}/webtrees-pedigree-chart/{xref}';
 
@@ -101,16 +102,15 @@ final class Module extends PedigreeChartModule implements ModuleAssetUrlInterfac
      *
      * @return void
      *
-     * @throws ImmutableProperty
-     * @throws RouteAlreadyExists
      */
     #[Override]
     public function boot(): void
     {
+        // The route's controller is this module, which webtrees takes from its container.
+        Registry::container()->set(self::class, $this);
         Registry::routeFactory()
             ->routeMap()
-            ->get(self::ROUTE_DEFAULT, self::ROUTE_DEFAULT_URL, $this)
-            ->allows(RequestMethodInterface::METHOD_POST);
+            ->add(self::ROUTE_DEFAULT_URL, self::class);
 
         View::registerNamespace($this->name(), $this->resourcesFolder() . 'views/');
         SharedViews::register();
@@ -168,7 +168,7 @@ final class Module extends PedigreeChartModule implements ModuleAssetUrlInterfac
 
         // Convert POST requests into GET requests for pretty URLs.
         // This also updates the name above the form, which won't get updated if only a POST request is used
-        if ($request->getMethod() === RequestMethodInterface::METHOD_POST) {
+        if ($request->getMethod() === HttpRequestMethod::POST->value) {
             return redirect(
                 route(
                     self::ROUTE_DEFAULT,
@@ -202,7 +202,6 @@ final class Module extends PedigreeChartModule implements ModuleAssetUrlInterfac
                     'data'          => $this->dataFacade->createTreeStructure($individual),
                     'configuration' => $this->configuration,
                     'chartParams'   => $this->getChartParameters($tree),
-                    'stylesheets'   => $this->getStylesheets(),
                     'javascript'    => $this->assetUrl('js/pedigree-chart-' . self::CUSTOM_VERSION . '.min.js'),
                 ]
             );
@@ -233,7 +232,7 @@ final class Module extends PedigreeChartModule implements ModuleAssetUrlInterfac
     private function getChartParameters(Tree $tree): array
     {
         return [
-            'rtl'              => I18N::direction() === 'rtl',
+            'rtl'              => I18N::textDirection() === TextDirection::RTL,
             'nameAbbreviation' => $this->configuration
                 ->getNameAbbreviation()
                 ->resolve($tree->getPreference('SURNAME_TRADITION'))
