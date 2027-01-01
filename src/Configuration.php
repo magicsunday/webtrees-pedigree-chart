@@ -11,7 +11,8 @@ declare(strict_types=1);
 
 namespace MagicSunday\Webtrees\PedigreeChart;
 
-use Fig\Http\Message\RequestMethodInterface;
+use Fisharebest\Webtrees\Enums\HttpRequestMethod;
+use Fisharebest\Webtrees\Enums\TextDirection;
 use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Module\AbstractModule;
 use Fisharebest\Webtrees\Module\PedigreeChartModule;
@@ -184,7 +185,7 @@ final class Configuration
      */
     private function requestValidator(): Validator
     {
-        if ($this->request->getMethod() === RequestMethodInterface::METHOD_POST) {
+        if ($this->request->getMethod() === HttpRequestMethod::POST->value) {
             return Validator::parsedBody($this->request);
         }
 
@@ -272,7 +273,7 @@ final class Configuration
         $top    = view('icons/pedigree-up') . ContextText::resolve(I18N::translateContext('webtrees-pedigree-chart', 'up'), 'up');
         $bottom = view('icons/pedigree-down') . ContextText::resolve(I18N::translateContext('webtrees-pedigree-chart', 'down'), 'down');
 
-        if (I18N::direction() === 'rtl') {
+        if (I18N::textDirection() === TextDirection::RTL) {
             return [
                 self::LAYOUT_LEFTRIGHT => $left,
                 self::LAYOUT_RIGHTLEFT => $right,

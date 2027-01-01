@@ -12,8 +12,8 @@ declare(strict_types=1);
 namespace MagicSunday\Webtrees\PedigreeChart\Facade;
 
 use Fisharebest\Webtrees\Family;
-use Fisharebest\Webtrees\Http\RequestHandlers\AddParentToIndividualPage;
-use Fisharebest\Webtrees\Http\RequestHandlers\AddSpouseToFamilyPage;
+use Fisharebest\Webtrees\Http\Controllers\AddParentToIndividual;
+use Fisharebest\Webtrees\Http\Controllers\AddSpouseToFamily;
 use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Individual;
 use Fisharebest\Webtrees\Tree;
@@ -160,7 +160,7 @@ final class DataFacade
             // Person without any childFamily: no parents to recurse into,
             // but still offer add-parent placeholders so editors can seed
             // both slots from scratch. The placeholder URL routes to
-            // AddParentToIndividualPage which creates the FAMC for them.
+            // AddParentToIndividual which creates the FAMC for them.
             if ($this->shouldOfferAddParent($individual, $generation)) {
                 $node->addParent($this->createAddParentPlaceholder($individual, null, 'M', $generation + 1));
                 $node->addParent($this->createAddParentPlaceholder($individual, null, 'F', $generation + 1));
@@ -174,7 +174,7 @@ final class DataFacade
         $motherNode = $this->buildTreeStructure($family->wife(), $generation + 1);
 
         // Add an array of child nodes. When the FAMC already exists,
-        // the placeholder will route to AddSpouseToFamilyPage which
+        // the placeholder will route to AddSpouseToFamily which
         // checks Auth::checkFamilyAccess() server-side — gate the
         // placeholder on $family->canEdit() too, otherwise editors with
         // child-edit but family-privacy restrictions would see a
@@ -218,11 +218,11 @@ final class DataFacade
      * is the webtrees core route that opens the matching add-parent form.
      *
      * Routing mirrors the upstream individual/family pages:
-     * - no parent family yet → AddParentToIndividualPage creates a
+     * - no parent family yet → AddParentToIndividual creates a
      *   fresh family with the new parent and the existing individual
      *   as its only child;
      * - parent family exists with the opposite-sex spouse missing →
-     *   AddSpouseToFamilyPage adds the new parent into THAT family
+     *   AddSpouseToFamily adds the new parent into THAT family
      *   so both parents end up in the same FAM record (otherwise we
      *   would create a second, half-empty FAMC which renders as a
      *   spurious "second parents" relationship in webtrees).
@@ -241,13 +241,13 @@ final class DataFacade
         int $generation,
     ): Node {
         if ($childFamily instanceof Family) {
-            $url = route(AddSpouseToFamilyPage::class, [
+            $url = route(AddSpouseToFamily::class, [
                 'tree' => $childFamily->tree()->name(),
                 'xref' => $childFamily->xref(),
                 'sex'  => $sex,
             ]);
         } else {
-            $url = route(AddParentToIndividualPage::class, [
+            $url = route(AddParentToIndividual::class, [
                 'tree' => $childIndividual->tree()->name(),
                 'xref' => $childIndividual->xref(),
                 'sex'  => $sex,
@@ -300,7 +300,7 @@ final class DataFacade
             ->setIsAltRtl(TextDirection::isRtl($alternativeName))
             ->setThumbnail($imageProcessor->getHighlightImageUrl())
             ->setSilhouette($imageProcessor->getSilhouetteUrl())
-            ->setSex($individual->sex())
+            ->setSex($individual->sex()->value)
             ->setBirth($dateProcessor->getBirthDate())
             ->setDeath($dateProcessor->getDeathDate())
             ->setTimespan($dateProcessor->getLifetimeDescription($this->lifetimeLabels()));
